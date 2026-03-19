@@ -1,0 +1,43 @@
+# ============================================================
+#  GIFTLY — Render.com Blueprint
+#  Defines the web service + MySQL database in one file
+# ============================================================
+
+services:
+  - type: web
+    name: giftly
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_URL
+        fromService:
+          type: web
+          name: giftly
+          property: host
+      - key: DB_HOST
+        fromDatabase:
+          name: giftly-db
+          property: host
+      - key: DB_NAME
+        fromDatabase:
+          name: giftly-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: giftly-db
+          property: user
+      - key: DB_PASS
+        fromDatabase:
+          name: giftly-db
+          property: password
+      - key: APP_KEY
+        generateValue: true
+
+databases:
+  - name: giftly-db
+    plan: free
+    databaseName: giftly
+    user: giftly_user
